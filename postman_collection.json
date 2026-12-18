@@ -1,0 +1,11 @@
+{
+  "info": {"name":"Kissan Direct API Test Collection","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://127.0.0.1:8000"}],
+  "item":[
+    {"name":"Health check","request":{"method":"GET","url":"{{baseUrl}}/"}},
+    {"name":"List crops","request":{"method":"GET","url":"{{baseUrl}}/api/crops"}},
+    {"name":"Create crop","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{"farmer_name":"Ramesh Patel","crop_name":"Wheat","quantity_kg":500,"price_per_kg":24.5,"location":"Vadodara, Gujarat","buyer_type":"Retailer"}"},"url":"{{baseUrl}}/api/crops"}},
+    {"name":"Place order - use crop_id 1 after creating a listing","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{"crop_id":1,"buyer_name":"FreshMart Foods","quantity_kg":25}"},"url":"{{baseUrl}}/api/orders"}},
+    {"name":"List orders","request":{"method":"GET","url":"{{baseUrl}}/api/orders"}}
+  ]
+}
